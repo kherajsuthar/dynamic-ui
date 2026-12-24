@@ -1,6 +1,8 @@
 # @kherajsuthar/dynamic-ui
 
-Customizable, theme-aware UI component library (`Input`, `Button`, `DynamicImage`/`Image`, `ImageCrop`, `ImageUpload`, and movable/resizable `Modal`) for **React.js**, **Next.js**, and **Electron.js**.
+Customizable, theme-aware UI component library (`Input`, `Button`, `DynamicImage`/`Image`, `ImageCrop`, `ImageUpload`, `Skeleton`, `DataList`, and movable/resizable `Modal`) for **React.js**, **Next.js**, and **Electron.js**.
+
+![@kherajsuthar/dynamic-ui Preview](./assets/preview.jpg)
 
 All components include default fallback colors and automatically inherit CSS tokens from `@kherajsuthar/dynamic-theme` when installed.
 
