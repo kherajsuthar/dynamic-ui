@@ -1,4 +1,5 @@
 import type {
+  SelectHTMLAttributes,
   ButtonHTMLAttributes,
   CSSProperties,
   ImgHTMLAttributes,
@@ -117,6 +118,35 @@ export interface SkeletonProps {
   style?: CSSProperties;
 }
 
+export interface ToggleProps {
+  id?: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  label?: ReactNode;
+  description?: ReactNode;
+  disabled?: boolean;
+  size?: Exclude<UiSize, "xs">;
+  className?: string;
+}
+
+export interface SelectOption {
+  value: string | number;
+  label: string;
+  disabled?: boolean;
+}
+
+export interface SelectProps
+  extends Omit<SelectHTMLAttributes<HTMLSelectElement>, "size"> {
+  options: SelectOption[];
+  label?: ReactNode;
+  helperText?: ReactNode;
+  error?: ReactNode;
+  placeholder?: string;
+  size?: Exclude<UiSize, "xs">;
+  fullWidth?: boolean;
+  containerClassName?: string;
+}
+
 export interface DataListOption<T = unknown> {
   value: string | number;
   label: string;
@@ -194,4 +224,22 @@ export interface ModalProps {
   className?: string;
   style?: CSSProperties;
   backdropClassName?: string;
+}
+
+export interface TabItem<T extends string = string> {
+  value: T;
+  label: ReactNode;
+  icon?: ReactNode;
+  badge?: ReactNode;
+  disabled?: boolean;
+}
+
+export interface TabsProps<T extends string = string> {
+  items: TabItem<T>[];
+  value: T;
+  onChange: (value: T) => void;
+  size?: UiSize;
+  rightExtra?: ReactNode;
+  className?: string;
+  style?: CSSProperties;
 }

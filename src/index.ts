@@ -6,6 +6,9 @@ export { ImageUpload } from "./components/ImageUpload";
 export { Modal } from "./components/Modal";
 export { Skeleton } from "./components/Skeleton";
 export { DataList } from "./components/DataList";
+export { Toggle } from "./components/Toggle";
+export { Select } from "./components/Select";
+export { Tabs } from "./components/Tabs";
 
 export type {
   ButtonProps,
@@ -18,7 +21,12 @@ export type {
   InputProps,
   ModalPlacement,
   ModalProps,
+  SelectOption,
+  SelectProps,
   SkeletonProps,
+  TabItem,
+  TabsProps,
+  ToggleProps,
   UiSize,
   UploadedImageItem,
 } from "./types";
