@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import type { DynamicImageProps } from "../types";
 
 export function DynamicImage({
@@ -21,15 +21,34 @@ export function DynamicImage({
   onError,
   ...rest
 }: DynamicImageProps) {
+  const imgRef = useRef<HTMLImageElement>(null);
+  const prevSrcRef = useRef<string | Blob | undefined>(src);
   const [status, setStatus] = useState<"loading" | "loaded" | "error">(
     src ? "loading" : "error"
   );
   const [activeSrc, setActiveSrc] = useState<string | Blob | undefined>(src);
 
   useEffect(() => {
+    if (prevSrcRef.current === src) return;
+    prevSrcRef.current = src;
     setActiveSrc(src);
     setStatus(src ? "loading" : "error");
   }, [src]);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (!img || status !== "loading") return;
+    if (img.complete) {
+      if (img.naturalWidth > 0) {
+        setStatus("loaded");
+      } else if (fallbackSrc && activeSrc !== fallbackSrc) {
+        setActiveSrc(fallbackSrc);
+        setStatus("loading");
+      } else {
+        setStatus("error");
+      }
+    }
+  }, [activeSrc, fallbackSrc, status]);
 
   const handleError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
     if (fallbackSrc && activeSrc !== fallbackSrc) {
@@ -67,6 +86,7 @@ export function DynamicImage({
         )
       ) : (
         <img
+          ref={imgRef}
           src={activeSrc as string | undefined}
           alt={alt}
           className={`zui-img ${className}`}
