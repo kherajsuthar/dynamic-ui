@@ -82,6 +82,26 @@ export function Modal({
   }, [open, placement, defaultW, defaultH]);
 
   useEffect(() => {
+    if (!open || typeof document === "undefined") return;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const count = Number(document.body.dataset.zuiModalCount || 0) + 1;
+    document.body.dataset.zuiModalCount = String(count);
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    return () => {
+      const nextCount = Math.max(0, Number(document.body.dataset.zuiModalCount || 1) - 1);
+      if (nextCount === 0) {
+        delete document.body.dataset.zuiModalCount;
+        document.documentElement.style.overflow = prevHtmlOverflow;
+        document.body.style.overflow = prevBodyOverflow;
+      } else {
+        document.body.dataset.zuiModalCount = String(nextCount);
+      }
+    };
+  }, [open]);
+
+  useEffect(() => {
     if (!open || !closeOnEscape || typeof document === "undefined") return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -152,7 +172,7 @@ export function Modal({
     backdropBlur === false
       ? undefined
       : backdropBlur === true
-        ? "blur(12px)"
+        ? "blur(4px)"
         : typeof backdropBlur === "number"
           ? `blur(${backdropBlur}px)`
           : `blur(${backdropBlur})`;
