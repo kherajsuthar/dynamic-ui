@@ -1170,3 +1170,42 @@
   gap: 8px;
   padding-bottom: 6px;
 }
+
+/* 10. Top Route Loading Loop Border */
+.zui-top-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 99999;
+  overflow: hidden;
+  pointer-events: none;
+  background: transparent;
+}
+
+.zui-top-loader-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -40%;
+  width: 40%;
+  border-radius: 9999px;
+  background-color: var(--zc-primary, var(--zui-primary, #4f46e5));
+  box-shadow: 0 0 8px var(--zc-primary, var(--zui-primary, #4f46e5));
+  animation: zui-top-loader-loop 1.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes zui-top-loader-loop {
+  0% {
+    left: -40%;
+    width: 35%;
+  }
+  50% {
+    left: 35%;
+    width: 45%;
+  }
+  100% {
+    left: 100%;
+    width: 35%;
+  }
+}

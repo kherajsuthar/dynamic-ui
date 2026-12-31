@@ -9,6 +9,8 @@ export { DataList } from "./components/DataList";
 export { Toggle } from "./components/Toggle";
 export { Select } from "./components/Select";
 export { Tabs } from "./components/Tabs";
+export { TopProgressBar } from "./components/TopProgressBar";
+export type { TopProgressBarProps } from "./components/TopProgressBar";
 
 export type {
   ButtonProps,
