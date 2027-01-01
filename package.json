@@ -1,6 +1,6 @@
 {
   "name": "@kherajsuthar/dynamic-ui",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "license": "MIT",
   "author": "Kheraj Suthar",
   "description": "Customizable, theme-aware UI components (Input, Button, Image, ImageCrop, ImageUpload, movable/resizable Modal) for React, Next.js, and Electron",
